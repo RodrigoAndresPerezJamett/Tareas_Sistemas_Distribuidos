@@ -1,0 +1,30 @@
+ssh [usuario usm]@ssh.inf.santiago.usm.cl -> contraseÃ±a moodle
+ssh alumno@[maquina]
+ssh alumno@dist117 -> gs6f5-^X7Ba{3_/q     [Fuclrum 1 / Leia]         "10.6.43.105:50053"
+ssh alumno@dist118 -> gZ.C#x~v_w{k-=8&     [Fuclrum 2 / Informante 1] "10.6.43.106:50052"
+ssh alumno@dist119 -> b[GS75e;z4N>vL-D     [Fuclrum 3 / Informante 2] "10.6.43.107:50051"
+ssh alumno@dist120 -> A3,pgF$rBd9GTvKV     [Broker] 
+
+Instalaciones:
+
+git:
+sudo yum install git-all
+git clone https://github.com/RodrigoAPJ/StarWars.git
+
+cd StarWars
+
+go:
+sudo yum install -y protobuf-compiler
+go get google.golang.org/protobuf/cmd/protoc-gen-go@v1.26
+go get google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.1
+
+export PATH="$PATH:$(go env GOPATH)/bin"
+
+cd grpc_pozo
+protoc -I ./ --go_out=./ --go-grpc_out=./ ./pozo.proto
+cd grpc_leader
+protoc -I ./ --go_out=./ --go-grpc_out=./ ./leader.proto
+cd grpc_nameNode
+protoc -I ./ --go_out=./ --go-grpc_out=./ ./nameNode.proto
+cd grpc_dataNode
+protoc -I ./ --go_out=./ --go-grpc_out=./ ./dataNode.proto
